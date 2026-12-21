@@ -27,7 +27,7 @@ for message in st.session_state.chat_history:
 
 
 import streamlit as st
-from langchain_groq import ChatGro
+from langchain_groq import ChatGroq
 
 
 # Initialize Groq model
