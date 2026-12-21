@@ -26,12 +26,18 @@ for message in st.session_state.chat_history:
         st.markdown(message["content"])
 
 
-# initilize the llm
-llm=ChatGroq(
+import streamlit as st
+from langchain_groq import ChatGroq
+
+# Get API key from Streamlit Secrets
+api_key = st.secrets["GROQ_API_KEY"].strip()
+
+# Initialize Groq model
+llm = ChatGroq(
     model="openai/gpt-oss-120b",
     temperature=0.8,
+    groq_api_key=api_key
 )
-
 ## input box:-
 user_prompt=st.chat_input("Enter your Question......?")
 
